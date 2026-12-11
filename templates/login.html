@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Вход</h1>
+<form method="post" class="card form-narrow">
+  <label>Логин
+    <input name="username" required autofocus>
+  </label>
+  <label>Пароль
+    <input name="password" type="password" required>
+  </label>
+  <button type="submit">Войти</button>
+  <p class="hint">Тестовые учётки: <code>admin/admin</code>, <code>user/user</code></p>
+</form>
+{% endblock %}

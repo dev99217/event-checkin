@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Мероприятия</h1>
+
+<form method="post" action="{{ url_for('add_event') }}" class="card inline-form">
+  <label>Тип (название)
+    <input name="type_name" list="types" placeholder="Импульс" required>
+    <datalist id="types">
+      {% for t in types %}<option value="{{ t.name }}">{% endfor %}
+    </datalist>
+  </label>
+  <label>Дата
+    <input name="event_date" type="date" required>
+  </label>
+  <button type="submit">Добавить мероприятие</button>
+</form>
+
+<table class="table">
+  <thead>
+    <tr><th>Тип</th><th>Дата</th><th>Посетителей</th><th></th></tr>
+  </thead>
+  <tbody>
+    {% for r in rows %}
+    <tr>
+      <td>{{ r.type_name }}</td>
+      <td>{{ r.event_date }}</td>
+      <td>{{ r.visitors_count }}</td>
+      <td><a class="btn" href="{{ url_for('event_detail', event_id=r.id) }}">Открыть</a></td>
+    </tr>
+    {% else %}
+    <tr><td colspan="4" class="muted">Пока нет мероприятий</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

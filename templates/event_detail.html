@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block content %}
+<p><a href="{{ url_for('events') }}">← К списку мероприятий</a></p>
+<h1>{{ event.type_name }} — {{ event.event_date }}</h1>
+
+<div class="toolbar">
+  <form method="get" class="search-form">
+    <input name="q" value="{{ q }}" placeholder="Поиск по ФИО">
+    <button type="submit">Найти</button>
+    {% if q %}<a class="btn ghost" href="{{ url_for('event_detail', event_id=event.id) }}">Сбросить</a>{% endif %}
+  </form>
+  <div class="total">Суммарный чек: <b>{{ '%.2f'|format(total) }}</b></div>
+</div>
+
+<p><a class="btn" href="{{ url_for('add_visitor', event_id=event.id) }}">+ Добавить посетителя</a></p>
+
+<table class="table">
+  <thead>
+    <tr><th>ФИО</th><th>Чек</th><th>Файл</th><th></th></tr>
+  </thead>
+  <tbody>
+    {% for item in visitors %}
+    {% set v = item.row %}
+    <tr class="{{ 'is-new' if item.is_new else '' }}">
+      <td>
+        {{ v.last_name }} {{ v.first_name or '' }} {{ v.middle_name or '' }}
+        {% if item.is_new %}<span class="badge-new">новый</span>{% endif %}
+      </td>
+      <td>{{ '%.2f'|format(v.check_amount) }}</td>
+      <td>
+        {% if v.file_url %}<a href="{{ v.file_url }}" target="_blank" rel="noopener">📎</a>{% else %}—{% endif %}
+      </td>
+      <td><a class="btn ghost" href="{{ url_for('edit_visitor', visitor_id=v.id) }}">Изменить</a></td>
+    </tr>
+    {% else %}
+    <tr><td colspan="4" class="muted">Пока нет посетителей</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}
